@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SmartGrow Pitch Deck Palette */
+    --background: 84 33% 97%;           /* #f8faf5 */
+    --surface: 125 40% 96%;             /* light green tint */
+    --foreground: 0 0% 10%;             /* #1a1a1a */
+
+    --card: 0 0% 100%;                  /* white */
+    --card-foreground: 0 0% 10%;        /* #1a1a1a */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Primary: Verde Oscuro */
+    --primary: 123 46% 34%;             /* #2e7d32 */
+    --primary-foreground: 0 0% 100%;    /* white */
+
+    /* Secondary: Verde Medio */
+    --secondary: 122 39% 49%;           /* #4caf50 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 125 40% 94%;              /* #e8f5e9 */
+    --muted-foreground: 0 0% 29%;      /* #4a4a4a */
+
+    --accent: 88 59% 63%;              /* #a6d96a lima */
+    --accent-foreground: 0 0% 10%;     /* #1a1a1a */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status */
+    --success: 122 39% 49%;            /* #4caf50 */
+    --warning: 45 100% 51%;
+    --danger: 0 84% 60%;
+    --info: 210 80% 50%;
+
+    /* Section dark: Verde oscuro profundo */
+    --section-dark: 124 55% 24%;       /* #1b5e20 */
+    --section-dark-foreground: 84 33% 97%;
+
+    --border: 125 40% 94%;             /* #e8f5e9 */
+    --input: 125 40% 94%;
+    --ring: 123 46% 34%;               /* #2e7d32 */
+
+    --radius: 0.75rem;
+
+    /* Sidebar: Dark Green */
+    --sidebar-background: 124 55% 24%; /* #1b5e20 */
+    --sidebar-foreground: 0 0% 100%;   /* white */
+    --sidebar-primary: 88 59% 63%;     /* #a6d96a lima */
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 124 40% 30%;     /* slightly lighter green */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 124 30% 32%;     /* subtle dark green border */
+    --sidebar-ring: 88 59% 63%;
+
+    /* Charts — SmartGrow greens + accent */
+    --chart-1: 123 46% 34%;            /* #2e7d32 */
+    --chart-2: 122 39% 49%;            /* #4caf50 */
+    --chart-3: 88 59% 63%;             /* #a6d96a */
+    --chart-4: 210 80% 50%;            /* blue info */
+    --chart-5: 45 100% 51%;            /* warning yellow */
+
+    --pdf-button: 0 84% 45%;
+    --pdf-button-foreground: 0 0% 100%;
+    --excel-button: 122 39% 49%;
+    --excel-button-foreground: 0 0% 100%;
+
+    /* SmartGrow unified design tokens */
+    --sg-primary: #2e7d32;
+    --sg-primary-dark: #1b5e20;
+    --sg-secondary: #4caf50;
+    --sg-accent: #a6d96a;
+    --sg-accent-warm: #c8a96e;
+    --sg-bg: #f8faf5;
+    --sg-surface: #faf8f5;
+    --sg-surface-dim: #f0ebe3;
+    --sg-card: #ffffff;
+    --sg-card-border: rgba(200, 169, 110, 0.12);
+    --sg-text: #1a1a1a;
+    --sg-text-muted: #6b7c6b;
+    --sg-danger: #c44536;
+    --sg-warning: #d4973b;
+    --sg-info: #2563eb;
+    --sg-glass-bg: rgba(255, 253, 248, 0.55);
+    --sg-glass-border: rgba(200, 169, 110, 0.12);
+    --sg-glass-blur: 24px;
+    --sg-font-serif: 'DM Serif Display', Georgia, serif;
+    --sg-font-sans: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    --sg-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+@layer base {
+  /* Custom scrollbar — earth palette */
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(123 46% 34% / 0.3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(123 46% 34% / 0.25);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(123 46% 34% / 0.45);
+  }
+
+  html, body {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+  }
+}
+
+/* ── Grain overlay ── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grain-overlay::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .topo-lines {
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 200 Q100 150 200 200 T400 200' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.025'/%3E%3Cpath d='M0 180 Q120 130 200 180 T400 180' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.02'/%3E%3Cpath d='M0 220 Q80 170 200 220 T400 220' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.025'/%3E%3Cpath d='M0 160 Q140 110 200 160 T400 160' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.015'/%3E%3Cpath d='M0 240 Q60 190 200 240 T400 240' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.02'/%3E%3C/svg%3E");
+    background-size: 400px 400px;
+  }
+}
+
+/* ── Stagger entrance for rs-animate elements ── */
+.rs-animate {
+  animation: sg-fade-up 0.4s ease-out both;
+}
+.rs-animate:nth-child(1) { animation-delay: 0s; }
+.rs-animate:nth-child(2) { animation-delay: 0.06s; }
+.rs-animate:nth-child(3) { animation-delay: 0.12s; }
+.rs-animate:nth-child(4) { animation-delay: 0.18s; }
+.rs-animate:nth-child(5) { animation-delay: 0.24s; }
+.rs-animate:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes sg-fade-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SmartGrow Leaflet NDVI popup */
+.smartgrow-popup .leaflet-popup-content-wrapper {
+  background: #f8faf5;
+  border-radius: 16px;
+  border: 1px solid rgba(180, 170, 155, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 0;
+}
+.smartgrow-popup .leaflet-popup-content {
+  margin: 0;
+}
+.smartgrow-popup .leaflet-popup-tip {
+  background: #f8faf5;
+}
+
+/* Crosshair cursor for interactive NDVI grid polygons */
+.cursor-crosshair {
+  cursor: crosshair !important;
+}
+
+/* ═══ Hide Leaflet attribution globally ═══ */
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* ═══ Leaflet z-index fix: controls above tiles ═══ */
+.leaflet-control-container {
+  z-index: 800 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 800 !important;
+}
+
+.leaflet-tile-pane {
+  z-index: 200 !important;
+}
+
+.leaflet-overlay-pane {
+  z-index: 400 !important;
+}
+
+/* ═══ SmartGrow Toast Progress Bar ═══ */
+.smartgrow-toast-progress {
+  animation: smartgrow-toast-progress linear forwards;
+}
+
+@keyframes smartgrow-toast-progress {
+  0% { width: 100%; }
+  100% { width: 0%; }
+}
+
+/* ═══ SmartGrow Sonner Toast Styles ═══ */
+.smartgrow-sonner-toast {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  max-width: 380px !important;
+  background: #f0faf2 !important;
+  border: 1px solid rgba(26, 152, 80, 0.2) !important;
+  border-left: 3px solid #1a9850 !important;
+}
+
+.smartgrow-sonner-toast.smartgrow-sonner-error {
+  background: #fef5f4 !important;
+  border: 1px solid rgba(215, 48, 39, 0.2) !important;
+  border-left: 3px solid #d73027 !important;
+}
+
+.smartgrow-sonner-toast.smartgrow-sonner-warning {
+  background: #fef9f4 !important;
+  border: 1px solid rgba(224, 124, 58, 0.2) !important;
+  border-left: 3px solid #e07c3a !important;
+}
+
+.smartgrow-sonner-toast.smartgrow-sonner-info {
+  background: #f8faf5 !important;
+  border: 1px solid rgba(46, 125, 50, 0.2) !important;
+  border-left: 3px solid #2e7d32 !important;
+}
+
+.smartgrow-sonner-title {
+  color: #1a2e1a !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+
+.smartgrow-sonner-description {
+  color: #6b7c6b !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  display: none !important;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

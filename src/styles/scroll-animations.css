@@ -1,0 +1,225 @@
+/* ═══════════════════════════════════════════════════════════
+   SmartGrow — Scrollytelling Design System
+   "Editorial Agrícola de Lujo"
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts ─────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ── Editorial overrides (scoped to reporte/memoria pages) ── */
+
+.reporte-page {
+  --sg-editorial-primary: #0f2b07;
+  --sg-editorial-accent: #c8a96e;
+  --sg-editorial-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ── Glass panels — visual hierarchy ────────────────────── */
+
+.glass-panel {
+  background: rgba(255, 253, 248, 0.6);
+  backdrop-filter: blur(var(--sg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur));
+  border: 1px solid rgba(200, 169, 110, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.03);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(var(--sg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur));
+  border: 1px solid rgba(200, 169, 110, 0.18);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.06);
+}
+
+.glass-panel-sm {
+  background: rgba(255, 253, 248, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 169, 110, 0.10);
+  border-radius: 0.75rem;
+}
+
+.glass-panel-dark {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(var(--sg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.glass-panel-accent {
+  background: rgba(45, 122, 63, 0.04);
+  backdrop-filter: blur(var(--sg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur));
+  border: 1px solid rgba(45, 122, 63, 0.12);
+  border-radius: 1rem;
+}
+
+.glass-panel-warning {
+  background: rgba(196, 69, 54, 0.04);
+  backdrop-filter: blur(var(--sg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-blur));
+  border: 1px solid rgba(196, 69, 54, 0.12);
+  border-radius: 1rem;
+}
+
+/* ── Splash ───────────────────────────────────────────── */
+
+@keyframes splash-logo {
+  0%   { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+  60%  { opacity: 1; transform: scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes splash-text {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-bar {
+  0%   { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes splash-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.08); }
+}
+
+.splash-pulse-icon {
+  animation: splash-pulse 2s ease-in-out infinite;
+}
+
+/* ── Hero gradient shift (ambient) ────────────────────── */
+
+@keyframes hero-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.hero-gradient-animated {
+  background-size: 200% 200%;
+  animation: hero-gradient-shift 8s ease infinite;
+}
+
+/* ── Scroll indicator bounce ─────────────────────────── */
+
+@keyframes scroll-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(8px); }
+  60% { transform: translateY(4px); }
+}
+
+.scroll-indicator-bounce {
+  animation: scroll-bounce 2.5s ease infinite;
+}
+
+/* ── CTA hover glow ───────────────────────────────────── */
+
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 110, 0); }
+  50%      { box-shadow: 0 0 20px 4px rgba(200, 169, 110, 0.3); }
+}
+
+.cta-btn-hover {
+  transition: transform 0.3s ease;
+}
+
+.cta-btn-hover:hover {
+  transform: scale(1.05);
+  animation: cta-glow 2s ease infinite;
+}
+
+/* ── Leaf bounce (ambient) ────────────────────────────── */
+
+@keyframes leaf-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.leaf-bounce {
+  animation: leaf-bounce 2s ease-in-out infinite;
+}
+
+/* ── Portada entrance (CSS, not scroll-driven) ────────── */
+
+@keyframes portada-fade-in {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes portada-title-in {
+  0%   { opacity: 0; transform: translateY(24px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gold-line-in {
+  0%   { width: 0; opacity: 0; }
+  100% { width: 60px; opacity: 1; }
+}
+
+/* ── Circular gauge animation ─────────────────────────── */
+
+.gauge-circle {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ── Report page base ─────────────────────────────────── */
+
+.reporte-page {
+  background-color: var(--sg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  font-family: var(--sg-font-sans);
+  color: var(--sg-on-surface);
+}
+
+.reporte-page h1,
+.reporte-page h2,
+.reporte-page h3 {
+  font-family: var(--sg-font-serif);
+}
+
+/* ── Section transition fade ──────────────────────────── */
+
+.section-transition {
+  position: relative;
+}
+
+/* ── Block section (sticky-peel layout) ──────────────── */
+
+.block-section-inner {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+}
+
+/* ── Flow section (natural height, vertical breathing room) ── */
+
+.block-section-flow {
+  padding-top: clamp(48px, 8vh, 96px);
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+/* ── Gold accent line (reusable motif) ────────────────── */
+
+.gold-accent-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sg-accent), transparent);
+  border-radius: 1px;
+}
+
+/* ── Mono numbers ─────────────────────────────────────── */
+
+.sg-mono {
+  font-family: var(--sg-font-mono);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,34 @@
+// Microsoft Fluent Emoji 3D — MIT License
+// https://github.com/microsoft/fluentui-emoji
+
+export { default as icon3dFire } from './fire_3d.png';
+export { default as icon3dHeart } from './red_heart_3d.png';
+export { default as icon3dCoin } from './coin_3d.png';
+export { default as icon3dStar } from './glowing_star_3d.png';
+export { default as icon3dTrophy } from './trophy_3d.png';
+export { default as icon3dShield } from './shield_3d.png';
+export { default as icon3dBolt } from './high_voltage_3d.png';
+export { default as icon3dWarning } from './warning_3d.png';
+export { default as icon3dSeedling } from './seedling_3d.png';
+export { default as icon3dSwords } from './crossed_swords_3d.png';
+export { default as icon3dTarget } from './direct_hit_3d.png';
+export { default as icon3dShop } from './shopping_bags_3d.png';
+export { default as icon3dGear } from './gear_3d.png';
+export { default as icon3dChart } from './bar_chart_3d.png';
+export { default as icon3dCompass } from './compass_3d.png';
+export { default as icon3dHouse } from './house_3d.png';
+export { default as icon3dProfile } from './bust_in_silhouette_3d.png';
+export { default as icon3dBell } from './bell_3d.png';
+export { default as icon3dSatellite } from './satellite_3d.png';
+export { default as icon3dRobot } from './robot_3d.png';
+export { default as icon3dMap } from './world_map_3d.png';
+export { default as icon3dMoney } from './money_bag_3d.png';
+export { default as icon3dCheck } from './check_mark_button_3d.png';
+export { default as icon3dPlug } from './plug_3d.png';
+export { default as icon3dMemo } from './memo_3d.png';
+export { default as icon3dParty } from './party_popper_3d.png';
+export { default as icon3dRocket } from './rocket_3d.png';
+export { default as icon3dDroplet } from './droplet_3d.png';
+export { default as icon3dBug } from './bug_3d.png';
+export { default as icon3dThermometer } from './thermometer_3d.png';
+export { default as icon3dLocked } from './locked_3d.png';
